@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Abiur Rahman | Portfolio</title>
+
+    <!-- Google Fonts: Playfair Display (headings) + Outfit (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dimple.css">
+</head>
+<body>
+
+    <!-- Three.js Canvas Background -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- =============================================
+         FIXED HEADER / NAVBAR
+         ============================================= -->
+    <header id="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="header-photo-wrap">
+                    <img src="image.png" class="header-photo" alt="Profile Photo">
+                </div>
+                <h3 class="logo-text">Md. Abiur Rahman</h3>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <div class="header-actions">
+                    <div class="search-container">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search sections…" autocomplete="off">
+                        </div>
+                        <div class="suggestions" id="suggestions"></div>
+                    </div>
+                    <button class="theme-toggle" id="modeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-sun"></i>
+                        <span>Light</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =============================================
+         SECTION VIEWPORT — no page scroll, only panels
+         ============================================= -->
+    <main id="main-content">
+
+        <!-- ── ABOUT ── -->
+        <section id="about" class="section active-section">
+            <div class="section-inner">
+                <!-- About Me heading: top-left -->
+                <div class="section-header section-header--left">
+                    <h1 class="section-title">About Me</h1>
+                    <div class="title-underline"></div>
+                </div>
+
+                <!-- Two-column layout: image left, content right -->
+                <div class="about-body">
+                    <!-- LEFT: Profile Photo below heading -->
+                    <div class="about-left">
+                        <div class="photo-wrap" id="photo3d">
+                            <div class="photo-ring"></div>
+                            <img src="image.png" alt="Md. Abiur Rahman">
+                            <div class="photo-glow"></div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Text Content -->
+                    <div class="about-right">
+                        <div class="about-text-wrap">
+                            <h2 class="greeting">Hi, I'm <span class="accent">Abir</span> <span class="wave">👋</span></h2>
+                            <p class="role-line">I'm a <span class="typed"></span><span class="caret"></span></p>
+                            <p class="about-text">
+                                I’m a Computer Engineering student at <strong>,<b>Daffodil International University (DIU)</b></strong>, Dhaka, 
+                                with a genuine passion for technology and its constant evolution. To me,,<strong><b>“Hello World”</b></strong> is just the starting point of something greater.
+                                I’m inspired by how simple ideas can turn into meaningful solutions through code. 
+                                Technology, for me, is not just about programming — it’s about thinking differently, solving real problems, and building things that truly matter. 
+                                I embrace challenges because I believe growth begins outside the comfort zone.
+                            </p>
+                            <p class="about-text">
+                                Beyond tech, I enjoy traveling and exploring new places, as new experiences often spark fresh ideas and perspectives.
+                            </p>
+                            <div class="about-tags">
+                                <span class="tag">📍 Dhaka, Bangladesh</span>
+                                <span class="tag">🎓 CSE Student</span>
+                                <span class="tag">✈️ Traveller</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── ACADEMIC ── -->
+        <section id="academic" class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h1 class="section-title">Academic Background</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="section-body">
+                    <div class="edu-wrap">
+                        <div class="edu-stats reveal">
+                            <div class="edu-chip"><b>5.00</b><span>SSC GPA</span></div>
+                            <div class="edu-chip"><b>5.00</b><span>HSC GPA</span></div>
+                            <div class="edu-chip"><b>CSE</b><span>BSc at DIU</span></div>
+                        </div>
+                        <ol class="edu-path" id="eduPath">
+                            <li class="edu-step">
+                                <span class="edu-node"><em>SSC</em></span>
+                                <article class="edu-card">
+                                    <div class="edu-photo"><img src="school.jpg" alt="Badalgachi Govt. Model Pilot High School"></div>
+                                    <div class="edu-body">
+                                        <span class="edu-level">Secondary</span>
+                                        <h3>Badalgachi Govt. Model Pilot High School</h3>
+                                        <p class="edu-degree">Secondary School Certificate (SSC)</p>
+                                    </div>
+                                    <div class="edu-gauge" data-count="5">
+                                        <svg viewBox="0 0 60 60"><circle class="trk" cx="30" cy="30" r="25"/><circle class="prg" cx="30" cy="30" r="25"/></svg>
+                                        <div class="edu-score"><span class="edu-num">0.00</span><small>/ 5.00</small></div>
+                                    </div>
+                                </article>
+                            </li>
+                            <li class="edu-step">
+                                <span class="edu-node"><em>HSC</em></span>
+                                <article class="edu-card">
+                                    <div class="edu-photo"><img src="college.jpg" alt="Qadirabad Cantonment Sapper College"></div>
+                                    <div class="edu-body">
+                                        <span class="edu-level">Higher Secondary · 2019 – 2021</span>
+                                        <h3>Qadirabad Cantonment Sapper College</h3>
+                                        <p class="edu-degree">Higher Secondary Certificate (HSC)</p>
+                                    </div>
+                                    <div class="edu-gauge" data-count="5">
+                                        <svg viewBox="0 0 60 60"><circle class="trk" cx="30" cy="30" r="25"/><circle class="prg" cx="30" cy="30" r="25"/></svg>
+                                        <div class="edu-score"><span class="edu-num">0.00</span><small>/ 5.00</small></div>
+                                    </div>
+                                </article>
+                            </li>
+                            <li class="edu-step">
+                                <span class="edu-node"><em>BSc</em></span>
+                                <article class="edu-card">
+                                    <div class="edu-photo"><img src="diu.jpg" alt="Daffodil International University"></div>
+                                    <div class="edu-body">
+                                        <span class="edu-level">Undergraduate · 2024 – Present</span>
+                                        <h3>Daffodil International University</h3>
+                                        <p class="edu-degree">BSc in Computer Science &amp; Engineering</p>
+                                    </div>
+                                    <div class="edu-gauge ongoing">
+                                        <svg viewBox="0 0 60 60"><circle class="trk" cx="30" cy="30" r="25"/><circle class="prg" cx="30" cy="30" r="25"/></svg>
+                                        <div class="edu-score"><span class="edu-live">Ongoing</span></div>
+                                    </div>
+                                </article>
+                            </li>
+                                                    </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SKILLS ── -->
+                <section id="learning" class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h1 class="section-title">Self Learning</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="section-body x3">
+                    <p class="ln-lead reveal">Beyond the classroom: what I'm teaching myself, and where it shows up in my projects.</p>
+                    <div class="ln-stage">
+                        <svg class="ln-net" id="lnNet" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+                        <div class="ln-grid">
+                        <article class="ln-card reveal" style="--h:var(--c1)">
+                            <div class="ln-orb"><span class="r r1"></span><span class="r r2"></span><i class="fas fa-brain"></i></div>
+                            <span class="ln-state live">In progress</span>
+                            <h3>Artificial Intelligence &amp; Machine Learning</h3>
+                            <p>Building a solid base in ML and learning how to put it inside real products.</p><div class="ln-apply"><span>Applied in</span><button type="button" class="ln-pill" data-go="projects">ClusterMind AI</button><button type="button" class="ln-pill" data-go="projects">HEALYNX AI</button><button type="button" class="ln-pill" data-go="projects">Smart OS Guardian</button></div>
+                        </article>
+                        <article class="ln-card reveal" style="--h:var(--c2)">
+                            <div class="ln-orb"><span class="r r1"></span><span class="r r2"></span><i class="fas fa-robot"></i></div>
+                            <span class="ln-state live">In progress</span>
+                            <h3>Agentic AI</h3>
+                            <p>Designing agents that decide, schedule and explain their own reasoning.</p><div class="ln-apply"><span>Applied in</span><button type="button" class="ln-pill" data-go="projects">ClusterMind AI</button></div>
+                        </article>
+                        <article class="ln-card reveal" style="--h:var(--c3)">
+                            <div class="ln-orb"><span class="r r1"></span><span class="r r2"></span><i class="fab fa-node-js"></i></div>
+                            <span class="ln-state live">In progress</span>
+                            <h3>Node.js</h3>
+                            <p>Server-side JavaScript for APIs, tooling and small backends.</p><div class="ln-apply"><span>Applied in</span><button type="button" class="ln-pill" data-go="projects">SQL Query Compiler</button></div>
+                        </article>
+                        <article class="ln-card reveal" style="--h:var(--c1)">
+                            <div class="ln-orb"><span class="r r1"></span><span class="r r2"></span><i class="fab fa-aws"></i></div>
+                            <span class="ln-state done">Completed</span>
+                            <h3>AWS Cloud Foundations</h3>
+                            <p>AWS Academy Graduate training badge · Aug 2026 · 20 course hours.</p>
+                        </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h1 class="section-title">Technical Skills</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="section-body x3">
+                    <div class="sk-marquee" id="skMarquee" aria-hidden="true"></div>
+                    <div class="sk-bento">
+                        <article class="sk-panel reveal" style="--h:var(--c1)">
+                            <header><span class="sk-ico"><i class="fas fa-code"></i></span><h3>Programming</h3><em>07</em></header>
+                            <ul class="sk-chips"><li>Python</li><li>C</li><li>C++</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>SQL</li></ul>
+                        </article>
+                        <article class="sk-panel reveal" style="--h:var(--c2)">
+                            <header><span class="sk-ico"><i class="fas fa-layer-group"></i></span><h3>Web &amp; Backend</h3><em>10</em></header>
+                            <ul class="sk-chips"><li>React</li><li>React Native</li><li>Next.js</li><li>HTML</li><li>CSS</li><li>FastAPI</li><li>SQLite</li><li>PostgreSQL</li><li>MySQL</li><li>Supabase</li></ul>
+                        </article>
+                        <article class="sk-panel reveal" style="--h:var(--c3)">
+                            <header><span class="sk-ico"><i class="fas fa-screwdriver-wrench"></i></span><h3>Tools &amp; Deployment</h3><em>09</em></header>
+                            <ul class="sk-chips"><li>Git</li><li>GitHub</li><li>Expo</li><li>Docker</li><li>Render</li><li>Vercel</li><li>Flex</li><li>Bison</li><li>Cisco Packet Tracer</li></ul>
+                        </article>
+                        <article class="sk-panel reveal" style="--h:var(--c1)">
+                            <header><span class="sk-ico"><i class="fas fa-cloud"></i></span><h3>Networking &amp; Cloud</h3><em>05</em></header>
+                            <ul class="sk-chips"><li>VLAN</li><li>OSPF</li><li>NAT</li><li>Inter-VLAN Routing</li><li>AWS Cloud Foundations</li></ul>
+                        </article>
+                    </div>
+                    <div class="subsection-header">
+                        <h2 class="subsection-title">Soft Skills</h2>
+                        <div class="title-underline-small"></div>
+                    </div>
+                    <div class="orbit x3 reveal">
+                        <div class="orbit-core"><span>Soft</span><b>Skills</b></div>
+                        <ul class="orbit-list"><li style="--a:0deg;--h:var(--c1)"><span class="orb-item"><i class="fas fa-lightbulb"></i>Problem Solving</span></li><li style="--a:60deg;--h:var(--c2)"><span class="orb-item"><i class="fas fa-users"></i>Teamwork</span></li><li style="--a:120deg;--h:var(--c3)"><span class="orb-item"><i class="fas fa-people-arrows"></i>Collaboration</span></li><li style="--a:180deg;--h:var(--c1)"><span class="orb-item"><i class="fas fa-clock"></i>Time Management</span></li><li style="--a:240deg;--h:var(--c2)"><span class="orb-item"><i class="fas fa-comment-dots"></i>Communication</span></li><li style="--a:300deg;--h:var(--c3)"><span class="orb-item"><i class="fas fa-flag"></i>Leadership</span></li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── PROJECTS ── -->
+        <section id="projects" class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h1 class="section-title">My Projects</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="section-body x3">
+                    <div class="pj-top reveal">
+                        <div class="pj-filters" role="tablist" aria-label="Filter projects"><button type="button" class="pj-filter on" data-f="all">All</button><button type="button" class="pj-filter" data-f="ai">AI &amp; ML</button><button type="button" class="pj-filter" data-f="app">Apps &amp; Web</button><button type="button" class="pj-filter" data-f="data">Data &amp; Systems</button><button type="button" class="pj-filter" data-f="practice">Practice</button></div>
+                        <span class="pj-count" id="pjCount">12 projects</span>
+                    </div>
+                    <div class="pj-grid" id="pjGrid">
+                        <a href="https://github.com/Abiur/KORO" target="_blank" rel="noopener" class="pj reveal" data-cat="app" style="--h:var(--c1)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/koro</span><span class="pj-no">01</span></div>
+                                <div class="pj-main"><h3>KORO</h3><p>Cross-platform social app: posts, reels and stories feeds, nearby activities on a world map, realtime DMs and Discord-style rooms with owner approval.</p><div class="pj-stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">TypeScript</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/ClusterMind-Ai" target="_blank" rel="noopener" class="pj reveal" data-cat="ai" style="--h:var(--c2)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/clustermind-ai</span><span class="pj-no">02</span></div>
+                                <div class="pj-main"><h3>ClusterMind AI</h3><p>GPU cluster monitoring and management platform built for a smart-compute hackathon, with five agents for quotas, scheduling, failure-risk prediction, idle-cost detection and plain-language explanations.</p><div class="pj-stack"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>SQLite</span><span>Docker</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">TypeScript</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/HEALYNX-AI" target="_blank" rel="noopener" class="pj reveal" data-cat="ai" style="--h:var(--c3)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/healynx-ai</span><span class="pj-no">03</span></div>
+                                <div class="pj-main"><h3>HEALYNX AI</h3><p>Clinical intelligence and healthcare orchestration platform for Bangladesh, built with team ByteForce: AI assists, doctors decide, patients stay in control.</p><div class="pj-stack"><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Supabase</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">TypeScript</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/Land_OS" target="_blank" rel="noopener" class="pj reveal" data-cat="app" style="--h:var(--c1)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/land_os</span><span class="pj-no">04</span></div>
+                                <div class="pj-main"><h3>Bangladesh LandOS</h3><p>Land administration and verification platform with Bengali OCR normalization, explainable record matching, cadastral map exploration and a conflict and risk engine.</p><div class="pj-stack"><span>TypeScript</span><span>Python</span><span>PostgreSQL</span><span>Docker</span></div></div>
+                                <div class="pj-foot"><span class="pj-st dev">In development</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/Smart-OS-Guardian" target="_blank" rel="noopener" class="pj reveal" data-cat="ai" style="--h:var(--c2)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/smart-os-guardian</span><span class="pj-no">05</span></div>
+                                <div class="pj-main"><h3>Smart OS Guardian</h3><p>Local-first Windows endpoint security monitor with a Python agent, rule-based detection, explainable incidents and a hash-chained audit log.</p><div class="pj-stack"><span>Python</span><span>FastAPI</span><span>SQLite</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">Python</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/Bank-Management-System" target="_blank" rel="noopener" class="pj reveal" data-cat="data" style="--h:var(--c3)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/bank-management-system</span><span class="pj-no">06</span></div>
+                                <div class="pj-main"><h3>Bank Management System</h3><p>MySQL banking database with 11 related tables, 7 triggers, 7 stored procedures, 4 functions, 7 views and 3 scheduled events, documented with an ERD and user manual.</p><div class="pj-stack"><span>MySQL</span><span>SQL</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">MySQL</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/SQL-QUERY" target="_blank" rel="noopener" class="pj reveal" data-cat="data" style="--h:var(--c1)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/sql-query</span><span class="pj-no">07</span></div>
+                                <div class="pj-main"><h3>SQL Query Compiler</h3><p>Web-based SQL compiler built with Team Dragon that reports lexical, syntax and semantic errors and generates parse trees.</p><div class="pj-stack"><span>Flex</span><span>Bison</span><span>C</span><span>Node.js</span><span>JavaScript</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">C</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/scrapbizz" target="_blank" rel="noopener" class="pj reveal" data-cat="app" style="--h:var(--c2)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/scrapbizz</span><span class="pj-no">08</span></div>
+                                <div class="pj-main"><h3>scrapbizz</h3><p>Bilingual (English / বাংলা) static business website with an editable config for contacts, service areas and more.</p><div class="pj-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">HTML</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/3d-portfolio" target="_blank" rel="noopener" class="pj reveal" data-cat="app" style="--h:var(--c3)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/3d-portfolio</span><span class="pj-no">09</span></div>
+                                <div class="pj-main"><h3>3D Portfolio Website</h3><p>This portfolio: a personal website with an animated Three.js 3D background.</p><div class="pj-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Three.js</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">CSS</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/2nd-Game" target="_blank" rel="noopener" class="pj reveal" data-cat="practice" style="--h:var(--c1)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/2nd-game</span><span class="pj-no">10</span></div>
+                                <div class="pj-main"><h3>2nd Game</h3><p>Snake game in Python with custom apple and snake-head graphics.</p><div class="pj-stack"><span>Python</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">Python</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/My-First-Project" target="_blank" rel="noopener" class="pj reveal" data-cat="practice" style="--h:var(--c2)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/my-first-project</span><span class="pj-no">11</span></div>
+                                <div class="pj-main"><h3>My First Project</h3><p>Number guessing game in Python, my first project.</p><div class="pj-stack"><span>Python</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">Python</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur/Java-practice" target="_blank" rel="noopener" class="pj reveal" data-cat="practice" style="--h:var(--c3)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/java-practice</span><span class="pj-no">12</span></div>
+                                <div class="pj-main"><h3>Java Practice</h3><p>Collection of Java practice exercises.</p><div class="pj-stack"><span>Java</span></div></div>
+                                <div class="pj-foot"><span class="pj-st">Java</span><span class="pj-go">Open repo <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                        <a href="https://github.com/Abiur?tab=repositories" target="_blank" rel="noopener" class="pj pj-all reveal" data-cat="all" style="--h:var(--c1)">
+                            <article class="pj-card">
+                                <div class="pj-bar"><span class="pj-dots"><i></i><i></i><i></i></span><span class="pj-path">~/github.com/Abiur</span><span class="pj-no">&infin;</span></div>
+                                <div class="pj-main"><h3>All Repositories</h3><p>Every project and the latest updates live on my GitHub profile.</p></div>
+                                <div class="pj-foot"><span class="pj-st">GitHub</span><span class="pj-go">Open profile <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+                            </article>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── VIDEO RESUME ── -->
+        <section id="video-cv" class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h1 class="section-title">Resume &amp; CV</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="section-body resume-body">
+                    <div class="video-container glass cv-embed reveal">
+                        <object data="Md_Abiur_Rahman_CV.pdf#toolbar=0&view=FitH" type="application/pdf" class="cv-frame" aria-label="Abiur Rahman CV">
+                            <div class="cv-fallback">
+                                <i class="fas fa-file-pdf"></i>
+                                <p>Your browser can't preview the PDF here.</p>
+                                <a href="Md_Abiur_Rahman_CV.pdf" target="_blank" rel="noopener">Open CV in a new tab</a>
+                            </div>
+                        </object>
+                    </div>
+                    <p class="video-description reveal">Preview my CV above or download it below.</p>
+                    <a href="Md_Abiur_Rahman_CV.pdf" download class="cv-btn reveal">
+                        <i class="fas fa-download"></i>
+                        Download CV
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── PERSONAL ── -->
+        <section id="personal" class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h1 class="section-title">Personal Information</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="section-body personal-body x3">
+                    <div class="pi-layout">
+                        <div class="idc-wrap reveal">
+                            <div class="idc" id="idCard" data-tilt="9">
+                                <div class="idc-glare"></div>
+                                <div class="idc-top"><span class="idc-chip"></span><span>Developer · Student</span></div>
+                                <div class="idc-photo"><img src="image.png" alt="Md. Abiur Rahman"></div>
+                                <h3>Md. Abiur Rahman</h3>
+                                <p>BSc in Computer Science &amp; Engineering<br>Daffodil International University</p>
+                                <div class="idc-loc"><i class="fas fa-map-marker-alt"></i> Dhaka, Bangladesh</div>
+                                <div class="idc-bars" aria-hidden="true"></div>
+                                <div class="idc-foot"><span>github.com/Abiur</span><span>2024 &ndash; Present</span></div>
+                            </div>
+                        </div>
+                        <ul class="pi-list">
+                            <li class="pi-item reveal" style="--h:var(--c1)"><span class="pi-ico"><i class="fas fa-user"></i></span><div class="pi-txt"><small>Full Name</small><b>Md. Abiur Rahman</b></div></li>
+                            <li class="pi-item reveal" style="--h:var(--c2)" data-copy="abiur241-15-004@diu.edu.bd"><span class="pi-ico"><i class="fas fa-envelope"></i></span><div class="pi-txt"><small>Email</small><b>abiur241-15-004@diu.edu.bd</b></div><button type="button" class="pi-copy" aria-label="Copy"><i class="far fa-copy"></i></button></li>
+                            <li class="pi-item reveal" style="--h:var(--c3)" data-copy="01309208198"><span class="pi-ico"><i class="fas fa-phone-alt"></i></span><div class="pi-txt"><small>Phone</small><b>01309208198</b></div><button type="button" class="pi-copy" aria-label="Copy"><i class="far fa-copy"></i></button></li>
+                            <li class="pi-item reveal" style="--h:var(--c1)"><span class="pi-ico"><i class="fas fa-map-marker-alt"></i></span><div class="pi-txt"><small>Location</small><b>Dhaka, Bangladesh</b></div></li>
+                            <li class="pi-item reveal" style="--h:var(--c2)"><span class="pi-ico"><i class="fas fa-graduation-cap"></i></span><div class="pi-txt"><small>University</small><b>Daffodil International University</b></div></li>
+                            <li class="pi-item reveal" style="--h:var(--c3)"><span class="pi-ico"><i class="fas fa-language"></i></span><div class="pi-txt"><small>Languages</small><b>Bangla (Native) · English (Good)</b></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CONTACT ── -->
+        <section id="contact" class="section">
+            <div class="section-inner">
+                <div class="section-header">
+                    <h1 class="section-title">Get In Touch</h1>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="section-body contact-body x3">
+                    <div class="ct-hero reveal">
+                        <h2 class="ct-big">Let's build <em>something</em> together.</h2>
+                        <div class="ct-meta">
+                            <span class="ct-live"><i></i>Available for work</span>
+                            <span class="ct-clock"><i class="far fa-clock"></i><b id="dhakaTime">--:--</b> Dhaka &middot; UTC+6</span>
+                            <span><i class="fas fa-reply"></i> Replies within 24h</span>
+                        </div>
+                    </div>
+                    <div class="ct-grid">
+                        <a class="ct-tile reveal" data-tilt="7" href="https://github.com/Abiur" target="_blank" rel="noopener" style="--h:var(--c1)">
+                            <span class="ct-ico"><i class="fab fa-github"></i></span><i class="fas fa-arrow-up-right-from-square ct-go"></i>
+                            <span class="ct-name">GitHub</span><span class="ct-handle">@Abiur</span>
+                        </a>
+                        <a class="ct-tile reveal" data-tilt="7" href="https://www.linkedin.com/in/abiur4/" target="_blank" rel="noopener" style="--h:var(--c2)">
+                            <span class="ct-ico"><i class="fab fa-linkedin"></i></span><i class="fas fa-arrow-up-right-from-square ct-go"></i>
+                            <span class="ct-name">LinkedIn</span><span class="ct-handle">Md. Abiur Rahman</span>
+                        </a>
+                        <a class="ct-tile reveal" data-tilt="7" href="mailto:abiur241-15-004@diu.edu.bd" style="--h:var(--c3)">
+                            <span class="ct-ico"><i class="fas fa-envelope"></i></span><i class="fas fa-arrow-up-right-from-square ct-go"></i>
+                            <span class="ct-name">Email</span><span class="ct-handle">abiur241-15-004@diu.edu.bd</span>
+                        </a>
+                        <a class="ct-tile reveal" data-tilt="7" href="https://wa.me/8801309208198" target="_blank" rel="noopener" style="--h:var(--c1)">
+                            <span class="ct-ico"><i class="fab fa-whatsapp"></i></span><i class="fas fa-arrow-up-right-from-square ct-go"></i>
+                            <span class="ct-name">WhatsApp</span><span class="ct-handle">+880 1309-208198</span>
+                        </a>
+                        <a class="ct-tile reveal" data-tilt="7" href="tel:+8801309208198" style="--h:var(--c2)">
+                            <span class="ct-ico"><i class="fas fa-phone"></i></span><i class="fas fa-arrow-up-right-from-square ct-go"></i>
+                            <span class="ct-name">Call</span><span class="ct-handle">01309208198</span>
+                        </a>
+                    </div>
+
+                    <!-- ── HIRE ME ── -->
+                    <div class="hire-me-section x3 reveal">
+                        <div class="hire-shell">
+                            <aside class="hire-aside">
+                                <div class="hire-me-badge"><i class="fas fa-briefcase"></i> Available for Work</div>
+                                <h2 class="hire-me-title">Hire Me</h2>
+                                <p class="hire-me-subtitle">আমাকে আপনার project বা opportunity সম্পর্কে জানান — আমি সাড়া দিতে আগ্রহী!</p>
+                                <ul class="hire-points">
+                                    <li><i class="fas fa-mobile-screen"></i><span><b>Web &amp; mobile apps</b>React, React Native, Next.js</span></li>
+                                    <li><i class="fas fa-server"></i><span><b>Backend &amp; APIs</b>FastAPI, Supabase, PostgreSQL</span></li>
+                                    <li><i class="fas fa-brain"></i><span><b>AI-powered features</b>learning and building hands-on</span></li>
+                                </ul>
+                                <a class="hire-wa" href="https://wa.me/8801309208198" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Prefer a quick chat? WhatsApp me</a>
+                            </aside>
+                            <div class="hire-form-wrap">
+                                <div class="hire-progress" id="hireProg"><span class="hp on">1</span><i></i><span class="hp">2</span><i></i><span class="hp">3</span></div>
+                                <div class="hire-form-grid">
+                                    <div class="hire-step on" data-step="1">
+                                        <h3>What's it about?</h3>
+                                        <div class="hire-chips" role="radiogroup" aria-label="Opportunity type"><button type="button" class="hire-chip" data-v="internship"><i class="fas fa-seedling"></i>Internship</button><button type="button" class="hire-chip" data-v="freelance"><i class="fas fa-laptop-code"></i>Freelance Project</button><button type="button" class="hire-chip" data-v="fulltime"><i class="fas fa-briefcase"></i>Full-time Position</button><button type="button" class="hire-chip" data-v="collaboration"><i class="fas fa-people-group"></i>Collaboration / Team Project</button><button type="button" class="hire-chip" data-v="other"><i class="fas fa-ellipsis"></i>Other</button></div>
+                                        <select id="hireSubject" class="hire-hidden" tabindex="-1" aria-hidden="true"><option value="">—</option><option value="internship">Internship Opportunity</option><option value="freelance">Freelance Project</option><option value="fulltime">Full-time Position</option><option value="collaboration">Collaboration / Team Project</option><option value="other">Other</option></select>
+                                    </div>
+                                    <div class="hire-step" data-step="2">
+                                        <h3>Tell me more</h3>
+                                        <textarea id="hireMessage" class="form-input form-textarea" maxlength="600" placeholder="আপনার project বা opportunity সম্পর্কে বিস্তারিত বলুন…" rows="6"></textarea>
+                                        <div class="hire-count"><span id="hireCount">0</span> / 600</div>
+                                    </div>
+                                    <div class="hire-step" data-step="3">
+                                        <h3>Where can I reach you?</h3>
+                                        <div class="form-group"><label class="form-label"><i class="fas fa-user"></i> আপনার নাম</label><input type="text" id="hireName" class="form-input" placeholder="John Doe" autocomplete="name"></div>
+                                        <div class="form-group"><label class="form-label"><i class="fas fa-envelope"></i> ইমেইল</label><input type="email" id="hireEmail" class="form-input" placeholder="john@example.com" autocomplete="email"></div>
+                                    </div>
+                                </div>
+                                <div class="form-footer">
+                                    <div class="hire-nav">
+                                        <button type="button" class="hire-back" id="hireBack" style="visibility:hidden"><i class="fas fa-arrow-left"></i> Back</button>
+                                        <button type="button" class="hire-next" id="hireNext">Next <i class="fas fa-arrow-right"></i></button>
+                                        <button class="hire-submit-btn" id="hireSubmitBtn" onclick="handleHireSubmit()" style="display:none">
+                                            <i class="fas fa-paper-plane"></i>
+                                            <span>Send Message</span>
+                                        </button>
+                                    </div>
+                                    <p class="form-note"><i class="fas fa-shield-alt"></i> আপনার তথ্য সম্পূর্ণ নিরাপদ। সাধারণত ২৪ ঘণ্টার মধ্যে reply করা হয়।</p>
+                                </div>
+                                <div class="hire-fallback" id="hireFallback" style="display:none;">
+                                    <p><i class="fas fa-triangle-exclamation"></i> সরাসরি পাঠানো যায়নি। নিচের যেকোনো একটি দিয়ে পাঠান — আপনার message আগে থেকেই লেখা থাকবে:</p>
+                                    <div class="hire-fb-actions">
+                                        <a id="fbMail" class="hire-fb-btn" href="#"><i class="fas fa-envelope"></i> Email</a>
+                                        <a id="fbWa" class="hire-fb-btn" href="#" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                                        <a id="fbSms" class="hire-fb-btn" href="#"><i class="fas fa-comment-sms"></i> SMS</a>
+                                    </div>
+                                </div>
+                                <div class="hire-success" id="hireSuccess" style="display:none;">
+                                    <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                                    <h3>Message পাঠানো হয়েছে! 🎉</h3>
+                                    <p>ধন্যবাদ! আমি শীঘ্রই আপনার সাথে যোগাযোগ করব।</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="section-footer">
+                <p>&copy; 2024 Md. Abiur Rahman. All rights reserved.</p>
+            </footer>
+        </section>
+
+    </main>
+
+
+    <!-- Dimple bottom nav (video-style) -->
+    <nav class="dimple" id="dimple" aria-label="Sections">
+        <div class="dimple-glow"></div>
+        <svg class="dimple-bg" preserveAspectRatio="none"><defs><linearGradient id="dimpleGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><path d=""/></svg>
+        <div class="dimple-tabs">
+            <button class="dimple-tab" type="button" data-section="about" data-d="#ffb238" data-l="#d97706" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="dimple-label">About</span></button>
+            <button class="dimple-tab" type="button" data-section="academic" data-d="#34e08a" data-l="#059669" aria-label="Academic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><span class="dimple-label">Academic</span></button>
+            <button class="dimple-tab" type="button" data-section="learning" data-d="#a3e635" data-l="#65a30d" aria-label="Learning"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg><span class="dimple-label">Learning</span></button>
+            <button class="dimple-tab" type="button" data-section="skills" data-d="#4db8ff" data-l="#0284c7" aria-label="Skills"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="dimple-label">Skills</span></button>
+            <button class="dimple-tab" type="button" data-section="projects" data-d="#b07cff" data-l="#7c3aed" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="dimple-label">Projects</span></button>
+            <button class="dimple-tab" type="button" data-section="video-cv" data-d="#ff6464" data-l="#dc2626" aria-label="Resume"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span class="dimple-label">Resume</span></button>
+            <button class="dimple-tab" type="button" data-section="personal" data-d="#ff7ac8" data-l="#db2777" aria-label="Personal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M15 10h3M15 14h3"/></svg><span class="dimple-label">Personal</span></button>
+            <button class="dimple-tab" type="button" data-section="contact" data-d="#2ee6d6" data-l="#0d9488" aria-label="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="dimple-label">Contact</span></button>
+        </div>
+        <div class="dimple-bubble"></div>
+    </nav>
+
+    <!-- Three.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+    <!-- Three.js background animation (separate file) -->
+    <script src="three-bg.js"></script>
+    <!-- Main script -->
+    <script src="script.js"></script>
+    <script src="dimple.js"></script>
+    <script src="extras.js"></script>
+
+</body>
+</html>
